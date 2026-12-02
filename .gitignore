@@ -2,7 +2,6 @@ node_modules/
 frontend/dist/
 backend/backend.exe
 backend/catalog-api
-node_modules/
 # Zenrows CLI (do not commit secrets or run artifacts)
 .zenrows/secrets.json
 .zenrows/config.json
@@ -13,3 +12,9 @@ node_modules/
 __pycache__/
 *.py[cod]
 /tmp-*.html
+
+# Legacy tsc output: the frontend build writes to frontend/dist/.
+/frontend/src/index.js
+/frontend/src/index.js.map
+/frontend/src/index.d.ts
+/frontend/src/index.d.ts.map
