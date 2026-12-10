@@ -1,15 +1,31 @@
+# Dependencies and build output
 node_modules/
 frontend/dist/
 backend/backend.exe
 backend/catalog-api
-node_modules/
-# Zenrows CLI (do not commit secrets or run artifacts)
+backend/backend
+frontend/src/index.js
+frontend/src/index.js.map
+frontend/src/index.d.ts
+frontend/src/index.d.ts.map
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.o
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
 .zenrows/secrets.json
 .zenrows/config.json
 .zenrows/account.json
+
+# Local tool outputs
 .zenrows/runs/
 .zenrows/traces/
 .zenrows/logs/
-__pycache__/
-*.py[cod]
+.vercel/
+.DS_Store
+Thumbs.db
 /tmp-*.html

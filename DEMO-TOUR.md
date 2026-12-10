@@ -1,31 +1,26 @@
-# BuildLab presentation demo
+# BuildLab — final demonstration
 
-## Two-minute tour
+CST4800 Group 1
 
-1. Open the website. Explain: “This sprint demonstrates our PC component catalog and a first interactive build flow. As of the October 14 sprint check, the deployed site uses a Python adapter and sample catalog data.”
-2. Click **CPU**. Show the three choices and their specifications.
-3. Search **C8**. Explain that the page filters by name, manufacturer, and model.
-4. Clear the search, add **DemoCore C6**, then choose **Motherboard** and add **DemoBoard B650 ATX**. Show the build list and **$309.98** total.
-5. Add another motherboard to show that one selection replaces the previous selection in that category.
-6. Click **Download build** to export the selected components. Refresh the page to show that the build is saved in this browser.
-7. Close: “Next we will add compatibility checks, real data sourcing, and 3D visualization. These features are not part of this demo yet.”
+## Before presenting
 
-## What was completed
+Open https://cst-4800-group1.vercel.app/ and confirm that the catalog loads. Live data depends on ZenRows and retailer availability. If running locally, follow the instructions in README.md.
 
-- Justin’s typed catalog model, validation, and 21 sample parts across seven categories.
-- Qi’s C++ catalog API, independently compiled and checked locally.
-- Presentation frontend: search, categories, price sorting, build selection, estimated total, browser persistence, and JSON export.
-- Python presentation API adapter. The working-tree ZenRows/B&H integration returned 175 live products in a local API check; deployment is not confirmed. It does not claim to deploy the C++ process.
+## Demonstration
 
-## Local backup
+1. Open the component catalog. Show category filters, search and price sorting.
+2. Select a CPU, inspect its specifications and retailer offers, then add it to the build.
+3. Select a motherboard and show the socket compatibility result. Explain that a verified socket match is not a full compatibility check.
+4. Replace the motherboard or CPU with a different selection and explain a mismatch or unknown result.
+5. Show the estimated total, change a component and refresh the page to demonstrate browser-local persistence.
+6. Select Download PDF report. Open the report and review the selected parts, prices, socket result and source links where available.
 
-From the repository root, run `python demo_server.py`, then open http://localhost:8081. Keep the process running during the tour. The local server reads the key from `ZENROWS_API_KEY` or the ignored `.zenrows/secrets.json`; its catalog route still requires ZenRows network access.
+The November 18 QA report includes examples of a verified AM5 match, an AM4/AM5 mismatch and an unverified CPU. Product availability and prices may have changed since that review.
 
-## Deployment
+## Offline alternative
 
-The committed `vercel.json` configures the repository root, static output, and `/v1/parts` API rewrite. Coordinate deployment changes with the team. Local ZenRows success does not confirm that the deployed site is using live data.
+The C++ sample catalog and TypeScript interface can be demonstrated without external provider access by following README.md. These are separate from the live website and use fictional sample products.
 
-## C++ backend
+## Scope
 
-The C++ API remains in `backend/main.cpp`. It reads the canonical sample catalog at `backend/data/sample_parts.json`; the model and seed are in `backend/catalog`.
-Run `clang++ -std=c++17 -pthread -Iinclude main.cpp catalog/parts_catalog.cpp catalog/sample_catalog.cpp -o /tmp/buildlab-api` from `backend`, then `/tmp/buildlab-api`. The API listens on port 8080 and uses `data/sample_parts.json`. It is separate from the hosted Python adapter.
+BuildLab demonstrates catalog browsing, build selection, retailer comparison, socket checking and PDF export. It does not verify all PC compatibility requirements or provide a completed 3D visualization.
